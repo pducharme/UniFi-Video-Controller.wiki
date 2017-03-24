@@ -1,1 +1,5 @@
-Welcome to the UniFi-Video-Controller wiki!
+# Help
+[[Common Problems]]
+
+# Setup
+[[Startup]]
