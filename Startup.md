@@ -1,5 +1,5 @@
 ### systemd
-Create the file `/etc/systemd/system/unifi-video.service` and include the below options, be sure to modify the appropriate directory options. The `--rm` option means that it gets removed when stopped, so to update your container you can just `docker pull pducharme/unifi-video-controller` and then `systemctl restart unifi-video`.
+Create the file `/etc/systemd/system/unifi-video.service` and include the below options, be sure to modify the appropriate directory and UID/GID options. The `--rm` option means that it gets removed when stopped, so to update your container you can just `docker pull pducharme/unifi-video-controller` and then `systemctl restart unifi-video`.
 
 ```
 [Unit]
@@ -12,6 +12,7 @@ Restart=on-failure
 Type=simple
 ExecStart=/usr/bin/docker run --rm \
                               --name unifi-video \
+                              --privileged \
                               -p 7443:7443 \
                               -p 7445:7445 \
                               -p 7446:7446 \
@@ -21,6 +22,8 @@ ExecStart=/usr/bin/docker run --rm \
                               -v <data dir>:/var/lib/unifi-video \
                               -v <videos dir>:/usr/lib/unifi-video/data/videos \
                               -v <logs dir>:/var/log/unifi-video \
+                              -e PUID=99 \
+                              -e PGID=100 \
                               pducharme/unifi-video-controller
 
 ExecStop=/usr/bin/docker stop -t 30 unifi-video
