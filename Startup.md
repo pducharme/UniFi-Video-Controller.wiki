@@ -22,8 +22,10 @@ ExecStart=/usr/bin/docker run --rm \
                               -v <data dir>:/var/lib/unifi-video \
                               -v <videos dir>:/usr/lib/unifi-video/data/videos \
                               -v <logs dir>:/var/log/unifi-video \
+                              -e TZ=America/Los_Angeles \
                               -e PUID=99 \
                               -e PGID=100 \
+                              -e DEBUG=1 \
                               pducharme/unifi-video-controller
 
 ExecStop=/usr/bin/docker stop -t 30 unifi-video
