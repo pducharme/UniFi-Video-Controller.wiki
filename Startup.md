@@ -28,8 +28,8 @@ ExecStart=/usr/bin/docker run --rm \
                               -p 7445:7445 \
                               -p 7446:7446 \
                               -p 7447:7447 \
-                              -v <outside path for config>:/var/lib/unifi-video \
-                              -v <outside path for videos>:/var/lib/unifi-video/videos \
+                              -v <config path>:/var/lib/unifi-video \
+                              -v <videos path>:/var/lib/unifi-video/videos \
                               -e PUID=<uid> \
                               -e PGID=<gid> \
                               -e TZ=America/Los_Angeles \
